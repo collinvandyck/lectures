@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Checks Go formatting, then runs go vet and staticcheck. staticcheck is pinned
+# as a tool dependency in go.mod, so nothing needs installing.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+unformatted="$(gofmt -l .)"
+if [[ -n "$unformatted" ]]; then
+	echo "these files need gofmt:"
+	echo "$unformatted"
+	exit 1
+fi
+go vet ./...
+go tool staticcheck ./...

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Lints and format-checks the web interface with Biome, run from its container
+# image so nothing needs installing but Docker. Pass --write to apply
+# formatting and safe fixes.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+image=ghcr.io/biomejs/biome:2.6.10
+
+exec docker run --rm \
+	--user "$(id -u):$(id -g)" \
+	--volume "$PWD:/code" \
+	--workdir /code \
+	"$image" check "$@" web

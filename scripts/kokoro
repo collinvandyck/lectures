@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+image=ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0
+name=lectures-kokoro
+
+if docker container inspect "$name" >/dev/null 2>&1; then
+	docker start "$name" >/dev/null
+else
+	docker run --detach --name "$name" --restart unless-stopped \
+		--publish 127.0.0.1:8880:8880 "$image" >/dev/null
+fi
+
+for _ in $(seq 1 60); do
+	if curl --silent --fail localhost:8880/health >/dev/null; then
+		echo "kokoro is ready on http://127.0.0.1:8880"
+		exit 0
+	fi
+	sleep 2
+done
+echo "kokoro did not become healthy; see: docker logs $name" >&2
+exit 1

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+# Runs the web interface's unit tests with Node's built-in test runner.
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+exec node --test web/*.test.js
