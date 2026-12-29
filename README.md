@@ -6,6 +6,9 @@ Every step writes a plain file that you can read and edit before the next step r
 
 It runs on your own machine. A text model does the writing (Claude through a Claude subscription by default, or any model on OpenRouter), and [Kokoro](https://github.com/remsky/Kokoro-FastAPI), a speech model that runs locally, does the narration.
 
+<img width="1906" height="1152" alt="blop-2026-12-29 02 18 08" src="https://github.com/user-attachments/assets/f9bfae87-4ce8-400c-9cc2-fd1dc5e16529" />
+
+
 ## What you need
 
 - **Go 1.26** or newer, to build it.
